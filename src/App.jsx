@@ -1,229 +1,330 @@
 import {
-  Armchair,
+  Activity,
   BadgeCheck,
+  BarChart3,
+  CalendarCheck,
   CheckCircle2,
-  Clock,
-  Coffee,
-  Heart,
+  ChevronDown,
+  ClipboardCheck,
+  Dumbbell,
+  Flame,
+  Gauge,
+  HeartPulse,
   Instagram,
+  Laptop,
   Mail,
-  MapPin,
   Menu as MenuIcon,
   MessageCircle,
-  Navigation,
-  PhoneCall,
-  Send,
-  ShoppingBag,
+  Phone,
+  ShieldCheck,
+  Sparkles,
   Star,
-  Users,
-  Wallet,
+  Target,
+  Trophy,
+  UserCheck,
   X,
+  Zap,
 } from "lucide-react";
 import { useState } from "react";
 
-const whatsappBase =
-  "https://wa.me/6281234567890?text=Halo%20KopiKita%2C%20saya%20mau%20pesan%20kopi";
+const whatsappMessage = `Halo Coach Raka, saya tertarik untuk konsultasi program fitness.
+Nama:
+Tujuan latihan:
+Level saat ini:
+Prefer online/offline:
+Jadwal yang diinginkan:`;
 
-const fullWhatsappTemplate = `Halo KopiKita, saya mau pesan:
-- Nama menu:
-- Jumlah:
-- Dine-in / takeaway:
-- Nama:
-Terima kasih.`;
+const whatsappLink = `https://wa.me/6281234567890?text=${encodeURIComponent(
+  whatsappMessage,
+)}`;
 
 const navItems = [
-  { label: "Beranda", href: "#beranda" },
+  { label: "Home", href: "#home" },
   { label: "Tentang", href: "#tentang" },
-  { label: "Menu", href: "#menu" },
-  { label: "Galeri", href: "#galeri" },
+  { label: "Program", href: "#program" },
+  { label: "Paket", href: "#paket" },
   { label: "Testimoni", href: "#testimoni" },
-  { label: "Lokasi", href: "#lokasi" },
+  { label: "FAQ", href: "#faq" },
 ];
 
-const highlights = [
+const trustBadges = [
+  "100+ sesi training",
+  "Program personal",
+  "Online & offline coaching",
+  "Cocok untuk pemula",
+];
+
+const coachHighlights = [
+  "Certified fitness coach",
+  "Fokus pada pemula & body transformation",
+  "Pendekatan realistis dan sustainable",
+  "Progress tracking rutin",
+];
+
+const problemCards = [
   {
-    icon: Coffee,
-    title: "Biji kopi pilihan",
-    text: "Dipilih dari roaster lokal dengan profil rasa yang cocok untuk kopi harian.",
+    icon: Target,
+    title: "Bingung mulai dari mana",
+    text: "Kamu ingin olahraga, tapi tidak tahu latihan apa yang aman dan efektif untuk tubuhmu.",
   },
   {
-    icon: Wallet,
-    title: "Harga ramah mahasiswa",
-    text: "Mulai dari Rp15 ribuan, tetap enak tanpa bikin dompet tegang.",
+    icon: Gauge,
+    title: "Tidak konsisten",
+    text: "Sudah beberapa kali mulai, tapi motivasi hilang setelah beberapa minggu.",
   },
   {
-    icon: Armchair,
-    title: "Nyaman untuk ngobrol & kerja",
-    text: "Tempat singgah yang santai buat nugas, meeting ringan, atau rehat sebentar.",
+    icon: BarChart3,
+    title: "Hasil tidak terlihat",
+    text: "Latihan terasa berat, tapi perubahan tubuh belum sesuai harapan.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Takut salah teknik",
+    text: "Gerakan yang kurang tepat bisa membuat latihan tidak efektif bahkan berisiko cedera.",
   },
 ];
 
-const menuItems = [
+const programs = [
   {
-    name: "Kopi Susu Kita",
-    price: "Rp18.000",
+    icon: Flame,
+    title: "Fat Loss Program",
     description:
-      "Espresso, susu segar, dan gula aren dengan rasa creamy yang seimbang.",
-    badge: "Best Seller",
-    image:
-      "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",
+      "Program untuk membantu menurunkan berat badan, mengurangi lemak tubuh, dan membangun kebiasaan latihan yang konsisten.",
+    suitable: "Pemula, pekerja sibuk, atau kamu yang ingin mulai hidup sehat.",
+    badge: "Best for transformation",
   },
   {
-    name: "Iced Americano",
-    price: "Rp15.000",
+    icon: Dumbbell,
+    title: "Muscle Gain Program",
     description:
-      "Kopi hitam dingin yang clean, bold, dan cocok untuk teman produktif.",
-    image:
-      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85",
+      "Fokus pada latihan kekuatan, pembentukan otot, dan peningkatan performa tubuh dengan progressive overload.",
+    suitable: "Kamu yang ingin badan lebih berisi, kuat, dan atletis.",
+    badge: "Strength focused",
   },
   {
-    name: "Caramel Latte",
-    price: "Rp22.000",
+    icon: UserCheck,
+    title: "Beginner Fitness Program",
     description:
-      "Latte lembut dengan sentuhan caramel manis yang nyaman di lidah.",
-    image:
-      "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85",
+      "Program dasar untuk membangun teknik latihan yang benar, stamina, dan kepercayaan diri saat mulai olahraga.",
+    suitable: "Kamu yang baru mulai gym atau masih takut salah gerakan.",
+    badge: "Cocok untuk pemula",
   },
   {
-    name: "Matcha Coffee Fusion",
-    price: "Rp24.000",
+    icon: Laptop,
+    title: "Online Coaching",
     description:
-      "Perpaduan matcha creamy dan espresso untuk rasa unik yang nagih.",
-    image:
-      "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85",
+      "Pendampingan latihan secara online dengan workout plan, check-in rutin, dan arahan progress.",
+    suitable: "Kamu yang ingin fleksibel latihan dari rumah atau gym terdekat.",
+    badge: "Fleksibel",
+  },
+];
+
+const packages = [
+  {
+    name: "Starter Session",
+    price: "Rp150.000",
+    period: "/ sesi",
+    description:
+      "Cocok untuk kamu yang ingin mencoba sesi pertama, konsultasi target, dan belajar dasar latihan yang benar.",
+    badge: "Cocok untuk pemula",
+    cta: "Booking Starter",
+    includes: [
+      "1x sesi personal training",
+      "Konsultasi target fitness",
+      "Basic form correction",
+      "Rekomendasi latihan awal",
+      "Bisa online atau offline",
+    ],
   },
   {
-    name: "Vanilla Latte",
-    price: "Rp21.000",
+    name: "Transformation Plan",
+    price: "Rp850.000",
+    period: "/ bulan",
     description:
-      "Espresso dengan susu lembut dan aroma vanilla yang manis ringan.",
-    image:
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85",
+      "Program bulanan untuk kamu yang ingin latihan lebih terarah, membangun konsistensi, dan mulai melihat progress nyata.",
+    badge: "Paling Populer",
+    cta: "Pilih Paket Ini",
+    featured: true,
+    includes: [
+      "8x sesi personal training",
+      "Program latihan personal",
+      "Progress tracking mingguan",
+      "Panduan habit sehat",
+      "Check-in via WhatsApp",
+      "Form correction",
+    ],
   },
   {
-    name: "Es Kopi Aren",
-    price: "Rp19.000",
+    name: "Premium Coaching",
+    price: "Rp1.500.000",
+    period: "/ bulan",
     description:
-      "Kopi susu gula aren khas KopiKita, manisnya pas dan tidak berlebihan.",
-    badge: "Best Seller",
-    image: "/assets/kopikita-hero.png",
-  },
-  {
-    name: "Cappuccino Hot",
-    price: "Rp20.000",
-    description:
-      "Espresso, steamed milk, dan foam lembut untuk pecinta kopi klasik.",
-    image:
-      "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Chocolate Coffee",
-    price: "Rp23.000",
-    description:
-      "Cokelat creamy berpadu espresso, cocok buat yang suka rasa manis bold.",
-    image:
-      "https://images.unsplash.com/photo-1579888944880-d98341245702?auto=format&fit=crop&w=900&q=85",
+      "Pendampingan intensif untuk transformasi tubuh yang lebih serius dengan monitoring rutin dan strategi latihan lebih detail.",
+    badge: "Untuk hasil maksimal",
+    cta: "Mulai Premium",
+    includes: [
+      "12x sesi personal training",
+      "Custom workout plan",
+      "Progress tracking detail",
+      "Konsultasi nutrisi dasar",
+      "Priority WhatsApp support",
+      "Evaluasi mingguan",
+      "Adjustment program berkala",
+    ],
   },
 ];
 
 const benefits = [
   {
-    icon: BadgeCheck,
-    title: "Rasa konsisten",
-    text: "Racikan dibuat dengan takaran yang pas supaya rasanya tetap enak setiap kali kamu pesan.",
+    icon: ClipboardCheck,
+    title: "Program Personal",
+    text: "Latihan disesuaikan dengan target, kondisi tubuh, pengalaman, dan jadwal kamu.",
   },
   {
-    icon: Wallet,
-    title: "Harga ramah",
-    text: "Cocok untuk mahasiswa, pekerja, dan siapa pun yang ingin ngopi tanpa bikin dompet kaget.",
+    icon: UserCheck,
+    title: "Cocok untuk Pemula",
+    text: "Tidak perlu takut terlihat kaku atau salah. Semua dimulai dari level yang sesuai.",
   },
   {
-    icon: Armchair,
-    title: "Tempat nyaman",
-    text: "Suasana hangat, cocok untuk ngobrol, kerja ringan, atau menikmati waktu sendiri.",
+    icon: ShieldCheck,
+    title: "Teknik Lebih Aman",
+    text: "Coach membantu memperbaiki form agar latihan lebih efektif dan minim risiko cedera.",
+  },
+  {
+    icon: BarChart3,
+    title: "Progress Tracking",
+    text: "Perkembangan latihan dipantau agar kamu tahu sejauh mana hasil yang sudah dicapai.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Habit Sehat",
+    text: "Fokus bukan hanya bentuk tubuh, tapi juga kebiasaan sehat yang bisa dipertahankan.",
   },
   {
     icon: MessageCircle,
-    title: "Order mudah",
-    text: "Mau datang langsung atau pesan dulu lewat WhatsApp, semuanya dibuat praktis.",
+    title: "Booking Praktis",
+    text: "Tanya jadwal, konsultasi, dan booking sesi langsung lewat WhatsApp.",
   },
 ];
 
-const galleryItems = [
-  {
-    title: "Interior kedai dengan lighting warm",
-    image:
-      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85",
-    tall: true,
-  },
-  {
-    title: "Barista membuat kopi",
-    image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Close-up iced coffee",
-    image: "/assets/kopikita-hero.png",
-  },
-  {
-    title: "Meja kerja dengan laptop dan kopi",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Teman-teman ngobrol di kedai",
-    image:
-      "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85",
-    tall: true,
-  },
-  {
-    title: "Detail biji kopi dan espresso",
-    image:
-      "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85",
-  },
+const resultHighlights = [
+  "Berat badan lebih terkontrol",
+  "Otot lebih terbentuk",
+  "Stamina meningkat",
+  "Postur dan teknik latihan membaik",
+  "Lebih percaya diri dengan tubuh sendiri",
 ];
 
 const testimonials = [
   {
-    name: "Raka",
-    role: "Mahasiswa",
+    name: "Andi",
+    detail: "28 tahun - Karyawan Swasta",
     quote:
-      "Kopi Susu Kita jadi penyelamat pas nugas. Rasanya enak, harganya masih aman buat kantong mahasiswa.",
+      "Awalnya saya bingung harus latihan apa di gym. Setelah ikut program Coach Raka, latihan jadi lebih jelas dan saya lebih percaya diri pakai alat gym.",
   },
   {
-    name: "Dinda",
-    role: "Content Creator",
+    name: "Maya",
+    detail: "24 tahun - Mahasiswa",
     quote:
-      "Tempatnya nyaman banget buat kerja sebentar. Lighting-nya juga bagus buat foto kopi.",
+      "Programnya nggak bikin kaget buat pemula. Coach Raka ngajarin teknik pelan-pelan, jadi saya nggak takut salah gerakan lagi.",
   },
   {
-    name: "Bagas",
-    role: "Karyawan",
+    name: "Rizky",
+    detail: "31 tahun - Entrepreneur",
     quote:
-      "Biasanya order dulu via WhatsApp sebelum pulang kantor. Sampai kedai tinggal ambil, praktis banget.",
+      "Jadwal saya cukup padat, tapi programnya bisa disesuaikan. Yang paling membantu adalah check-in rutin dan evaluasi progress.",
   },
   {
-    name: "Naya",
-    role: "Coffee Lover",
+    name: "Nabila",
+    detail: "27 tahun - Content Creator",
     quote:
-      "Es Kopi Aren-nya creamy tapi nggak terlalu manis. Salah satu kopi susu lokal favoritku.",
+      "Saya suka karena pendekatannya realistis. Nggak dijanjikan hasil instan, tapi dibantu bangun kebiasaan yang konsisten.",
+  },
+  {
+    name: "Dimas",
+    detail: "35 tahun - Pekerja Kantoran",
+    quote:
+      "Dalam beberapa minggu, stamina saya terasa lebih baik dan badan lebih ringan. Sesi latihannya juga selalu jelas tujuannya.",
   },
 ];
 
-function orderLink(menuName) {
-  if (!menuName) return whatsappBase;
+const faqs = [
+  {
+    question: "Apakah program ini cocok untuk pemula?",
+    answer:
+      "Ya. Program FitWithRaka bisa dimulai dari level pemula. Coach akan menyesuaikan latihan dengan kondisi tubuh, pengalaman, dan target kamu.",
+  },
+  {
+    question: "Apakah harus sudah punya membership gym?",
+    answer:
+      "Tidak selalu. Program bisa disesuaikan untuk latihan di gym, rumah, atau area latihan yang tersedia. Untuk hasil tertentu, gym mungkin lebih direkomendasikan.",
+  },
+  {
+    question: "Apakah bisa training online?",
+    answer:
+      "Bisa. FitWithRaka menyediakan online coaching dengan workout plan, check-in, dan arahan melalui WhatsApp atau video call sesuai kebutuhan.",
+  },
+  {
+    question: "Berapa kali latihan ideal dalam seminggu?",
+    answer:
+      "Umumnya 2-4 kali per minggu, tergantung tujuan, jadwal, dan kondisi tubuh kamu. Coach akan bantu menentukan frekuensi yang realistis.",
+  },
+  {
+    question: "Apakah saya akan mendapat panduan makan?",
+    answer:
+      "Untuk paket tertentu, kamu akan mendapat panduan nutrisi dasar dan habit makan sehat. Namun, program ini tidak menggantikan konsultasi medis atau ahli gizi klinis.",
+  },
+  {
+    question: "Bagaimana cara booking sesi?",
+    answer:
+      "Klik tombol WhatsApp, kirim tujuan latihanmu, lalu tim atau Coach Raka akan membantu cek jadwal dan rekomendasi paket yang sesuai.",
+  },
+  {
+    question: "Apakah hasilnya dijamin?",
+    answer:
+      "Hasil setiap orang berbeda tergantung konsistensi, pola makan, istirahat, dan kondisi tubuh. FitWithRaka membantu kamu memiliki sistem latihan yang lebih terarah dan terukur.",
+  },
+  {
+    question: "Apakah bisa konsultasi dulu sebelum bayar?",
+    answer:
+      "Bisa. Konsultasi awal via WhatsApp gratis untuk memahami target dan kebutuhan kamu.",
+  },
+];
 
-  const message = `Halo KopiKita, saya mau pesan kopi
-- Nama menu: ${menuName}
-- Jumlah:
-- Dine-in / takeaway:
-- Nama:
-Terima kasih.`;
+const visualAssets = {
+  hero:
+    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1800&q=85",
+  coach:
+    "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=85",
+  training:
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=85",
+  workout:
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=85",
+  details:
+    "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1200&q=85",
+  online:
+    "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=1200&q=85",
+};
+
+function makePackageLink(packageName) {
+  const message = `Halo Coach Raka, saya tertarik untuk konsultasi program fitness.
+Nama:
+Tujuan latihan:
+Level saat ini:
+Prefer online/offline:
+Paket yang diminati: ${packageName}
+Jadwal yang diinginkan:`;
 
   return `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
 }
 
-function SectionHeader({ eyebrow, title, description, align = "left" }) {
+function SectionHeader({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  dark = false,
+}) {
   return (
     <div
       className={`mx-auto max-w-3xl ${
@@ -231,20 +332,25 @@ function SectionHeader({ eyebrow, title, description, align = "left" }) {
       }`}
     >
       {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
-      <h2 className="section-title">{title}</h2>
-      {description && <p className="section-description">{description}</p>}
+      <h2 className={`section-title ${dark ? "text-white" : ""}`}>{title}</h2>
+      {description && (
+        <p className={`section-description ${dark ? "text-slate-300" : ""}`}>
+          {description}
+        </p>
+      )}
     </div>
   );
 }
 
 function ButtonLink({
   children,
-  href = whatsappBase,
+  href = whatsappLink,
   variant = "primary",
   className = "",
   ...props
 }) {
-  const variantClass = variant === "secondary" ? "btn-secondary" : "btn-primary";
+  const variantClass =
+    variant === "secondary" ? "btn-secondary" : "btn-primary";
 
   return (
     <a className={`btn ${variantClass} ${className}`} href={href} {...props}>
@@ -257,23 +363,23 @@ function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-espresso/10 bg-softBeige/90 backdrop-blur-md">
-      <nav className="container-page flex h-16 md:h-20 items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/88 backdrop-blur-xl">
+      <nav className="container-page flex h-16 items-center justify-between gap-4 md:h-20">
         <a
-          className="flex items-center gap-3 text-espresso"
-          href="#beranda"
-          aria-label="KopiKita beranda"
+          aria-label="FitWithRaka home"
+          className="flex min-w-0 items-center gap-3"
+          href="#home"
           onClick={() => setOpen(false)}
         >
-          <span className="grid h-10 w-10 md:h-11 md:w-11 place-items-center rounded-lg bg-coffee text-cream shadow-soft">
-            <Coffee aria-hidden="true" size={20} />
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-lime text-ink shadow-lime md:h-11 md:w-11">
+            <Dumbbell aria-hidden="true" size={21} />
           </span>
-          <span>
-            <span className="block font-display text-lg md:text-xl font-extrabold leading-none">
-              KopiKita
+          <span className="min-w-0">
+            <span className="block font-display text-lg font-black leading-none text-white md:text-xl">
+              FitWithRaka
             </span>
-            <span className="mt-1 block text-xs font-semibold text-coffee/70">
-              Coffee shop lokal
+            <span className="mt-1 block truncate text-[11px] font-bold text-slate-400 sm:text-xs">
+              Mulai konsultasi gratis via WhatsApp.
             </span>
           </span>
         </a>
@@ -287,21 +393,17 @@ function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <span className="hidden text-xs font-semibold text-coffee/65 xl:inline">
-            Pesan dulu, ambil nanti.
+          <span className="hidden text-xs font-bold text-slate-400 xl:inline">
+            Booking mudah via WhatsApp.
           </span>
-          <ButtonLink className="shadow-caramel" href={whatsappBase}>
+          <ButtonLink>
             <MessageCircle aria-hidden="true" size={18} />
-            Order WhatsApp
+            Booking Sesi
           </ButtonLink>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ButtonLink
-            aria-label="Order KopiKita via WhatsApp"
-            className="px-3"
-            href={whatsappBase}
-          >
+          <ButtonLink aria-label="Booking sesi FitWithRaka" className="px-3">
             <MessageCircle aria-hidden="true" size={18} />
           </ButtonLink>
           <button
@@ -316,19 +418,25 @@ function Navbar() {
         </div>
       </nav>
 
-      <div className={`absolute inset-x-0 top-full border-t border-espresso/10 bg-softBeige px-5 py-6 shadow-xl transition-all duration-300 md:hidden ${open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"}`}>
-          <div className="mx-auto grid gap-3">
-            {navItems.map((item) => (
-              <a
-                className="rounded-lg bg-white/50 px-4 py-4 text-center text-sm font-bold text-coffee transition active:scale-95 active:bg-cream"
-                href={item.href}
-                key={item.href}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+      <div
+        className={`absolute inset-x-0 top-full border-t border-white/10 bg-ink px-5 py-5 shadow-2xl transition-all duration-300 md:hidden ${
+          open
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+      >
+        <div className="mx-auto grid gap-3">
+          {navItems.map((item) => (
+            <a
+              className="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-4 text-center text-sm font-extrabold text-slate-100 transition active:scale-95 active:border-lime/50"
+              href={item.href}
+              key={item.href}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
       </div>
     </header>
   );
@@ -336,81 +444,65 @@ function Navbar() {
 
 function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-cream pt-16 md:pt-20" id="beranda">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(201,133,66,0.20),transparent_34%),linear-gradient(135deg,#fff8ef_0%,#f7e8d0_100%)]" />
-      <div className="container-page grid items-center gap-12 pb-14 pt-10 md:pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pt-14">
+    <section
+      className="relative isolate min-h-screen overflow-hidden bg-ink pt-16 text-white md:pt-20"
+      id="home"
+    >
+      <img
+        alt="Coach fitness melatih klien di gym modern"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]"
+        src={visualAssets.hero}
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,5,0.95)_0%,rgba(15,23,42,0.88)_42%,rgba(15,23,42,0.44)_74%,rgba(5,5,5,0.72)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" />
+
+      <div className="container-page flex min-h-[calc(100vh-4rem)] items-center py-12 md:min-h-[calc(100vh-5rem)] lg:py-16">
         <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2 rounded-md border border-caramel/30 bg-softBeige px-3 py-2 text-[10px] md:text-xs font-extrabold uppercase tracking-[0.14em] text-coffee">
-            <Heart aria-hidden="true" size={15} />
-            Kopi Enak, Teman Cerita Setiap Hari.
+          <p className="inline-flex max-w-full items-center gap-2 rounded-md border border-lime/30 bg-lime/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-lime sm:text-xs">
+            <Sparkles aria-hidden="true" size={15} />
+            Fitness coach untuk transformasi realistis
           </p>
-          <h1 className="mt-6 max-w-full font-display text-4xl font-extrabold leading-[1.15] text-espresso md:text-5xl lg:text-6xl">
-            Nikmati Kopi Enak yang Selalu Dekat dengan Ceritamu
+          <h1 className="mt-6 max-w-4xl font-display text-4xl font-black leading-[1.08] text-white sm:text-5xl lg:text-7xl">
+            Bangun Tubuh Sehat, Kuat, dan Percaya Diri Bersama FitWithRaka
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-coffee/80 md:text-lg">
-            Dari pagi produktif sampai malam penuh obrolan, KopiKita hadir
-            dengan racikan kopi lokal yang nikmat, harga bersahabat, dan
-            suasana kedai yang bikin betah.
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 md:text-lg">
+            Ingin mulai hidup sehat tapi bingung harus latihan dari mana?
+            FitWithRaka membantu kamu menyusun latihan yang terarah,
+            realistis, dan sesuai tujuan tubuhmu - baik untuk fat loss, muscle
+            gain, maupun membangun kebiasaan hidup sehat.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <ButtonLink className="w-full justify-center sm:w-auto" href={whatsappBase}>
-              <MessageCircle aria-hidden="true" size={19} />
-              Order via WhatsApp
+            <ButtonLink className="w-full justify-center sm:w-auto">
+              <MessageCircle aria-hidden="true" size={20} />
+              Booking Sesi via WhatsApp
             </ButtonLink>
-            <ButtonLink className="w-full justify-center sm:w-auto" href="#menu" variant="secondary">
-              <ShoppingBag aria-hidden="true" size={19} />
-              Lihat Menu
+            <ButtonLink
+              className="w-full justify-center sm:w-auto"
+              href="#program"
+              variant="secondary"
+            >
+              <Dumbbell aria-hidden="true" size={20} />
+              Lihat Program
             </ButtonLink>
           </div>
 
-          <p className="mt-5 flex items-start gap-2 text-sm font-semibold leading-6 text-coffee/70">
+          <p className="mt-5 flex items-start gap-2 text-sm font-bold leading-6 text-slate-300">
             <CheckCircle2
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-caramel"
+              className="mt-0.5 shrink-0 text-lime"
               size={18}
             />
-            Bisa dine-in, takeaway, atau pesan dulu lewat WhatsApp.
+            Konsultasi awal gratis. Cocok untuk pemula dan pekerja sibuk.
           </p>
-        </div>
 
-        <div className="relative">
-          <div className="hero-image-card max-w-md mx-auto lg:max-w-none">
-            <img
-              alt="Iced coffee KopiKita di meja kayu dengan suasana kedai hangat"
-              className="h-[300px] md:h-full w-full object-cover"
-              src="/assets/kopikita-hero.png"
-            />
-            <div className="absolute bottom-4 left-4 right-4 md:bottom-5 md:left-5 md:right-5 flex items-center justify-between gap-3 rounded-lg bg-softBeige/95 p-4 shadow-soft backdrop-blur">
-              <div className="shrink-0">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-caramel">
-                  Rating Kedai
-                </p>
-                <p className="mt-1 font-display text-lg md:text-xl font-extrabold text-espresso">
-                  4.8 <span className="text-sm">/ 5</span>
-                </p>
-                <p className="text-xs font-semibold text-coffee/70">
-                  dari pelanggan lokal
-                </p>
+          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {trustBadges.map((badge) => (
+              <div className="trust-badge" key={badge}>
+                <BadgeCheck aria-hidden="true" size={17} />
+                <span>{badge}</span>
               </div>
-              <div className="flex text-caramel gap-0.5" aria-label="Rating 5 bintang">
-                {[...Array(5)].map((_, index) => (
-                  <Star
-                    aria-hidden="true"
-                    fill="currentColor"
-                    key={index}
-                    size={16}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -right-3 top-7 hidden rounded-lg bg-espresso px-4 py-3 text-cream shadow-soft lg:block">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-caramel">
-              Mulai dari
-            </p>
-            <p className="font-display text-2xl font-extrabold">Rp15 ribuan</p>
+            ))}
           </div>
         </div>
       </div>
@@ -420,35 +512,50 @@ function HeroSection() {
 
 function AboutSection() {
   return (
-    <section className="section bg-softBeige" id="tentang">
-      <div className="container-page grid items-center gap-14 lg:grid-cols-[0.94fr_1.06fr]">
-        <div className="relative order-2 lg:order-1">
+    <section className="section bg-white" id="tentang">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div className="relative">
           <img
-            alt="Barista membuat kopi di coffee shop lokal"
-            className="h-[320px] md:h-[420px] w-full rounded-xl object-cover shadow-soft"
-            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85"
+            alt="Coach Raka berdiri profesional di area gym"
+            className="h-[360px] w-full rounded-lg object-cover shadow-card md:h-[520px]"
+            loading="lazy"
+            src={visualAssets.coach}
           />
-          <div className="absolute -bottom-5 left-5 right-5 rounded-lg border border-caramel/20 bg-cream p-5 shadow-soft sm:left-auto sm:w-72">
-            <p className="text-sm font-bold text-coffee">
-              Setiap gelas dibuat fresh saat kamu pesan.
+          <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-white/20 bg-ink/88 p-5 text-white shadow-card backdrop-blur">
+            <p className="text-xs font-black uppercase tracking-[0.14em] text-lime">
+              FitWithRaka
+            </p>
+            <p className="mt-2 text-sm font-bold leading-6 text-slate-200">
+              Latihan lebih terarah, progress lebih jelas.
             </p>
           </div>
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div>
           <SectionHeader
-            eyebrow="Tentang KopiKita"
-            title="Kopi Lokal, Rasa Akrab, Harga Bersahabat"
-            description="KopiKita dibuat untuk kamu yang butuh tempat nyaman buat mulai hari atau sekadar rehat. Kami percaya kopi yang enak tidak harus mahal. Cukup dibuat dengan bahan berkualitas dan disajikan dengan hati."
+            eyebrow="Personal brand"
+            title="Kenalan dengan Coach Raka"
+            description="Saya Raka, personal trainer yang percaya bahwa transformasi tubuh tidak harus ekstrem. Dengan pendekatan latihan yang aman, bertahap, dan terukur, saya membantu klien membangun tubuh yang lebih fit tanpa harus mengorbankan rutinitas harian mereka."
           />
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-3">
-            {highlights.map((item) => (
-              <SmallHighlight key={item.title} {...item} />
+          <p className="mt-5 text-base leading-8 text-slate-600">
+            Setiap orang punya kondisi, target, dan tantangan yang berbeda.
+            Karena itu, program FitWithRaka dibuat personal - mulai dari level
+            fitness, jadwal, kebiasaan makan, sampai tujuan tubuh yang ingin
+            dicapai.
+          </p>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {coachHighlights.map((item) => (
+              <div className="highlight-row" key={item}>
+                <CheckCircle2 aria-hidden="true" size={19} />
+                <span>{item}</span>
+              </div>
             ))}
           </div>
-          <ButtonLink className="mt-8 w-full justify-center md:w-auto" href="#lokasi" variant="secondary">
-            <Users aria-hidden="true" size={19} />
-            Kenalan dengan KopiKita
+
+          <ButtonLink className="mt-8 w-full justify-center sm:w-auto">
+            <MessageCircle aria-hidden="true" size={19} />
+            Konsultasi dengan Coach Raka
           </ButtonLink>
         </div>
       </div>
@@ -456,45 +563,86 @@ function AboutSection() {
   );
 }
 
-function SmallHighlight({ icon: Icon, title, text }) {
+function ProblemSolutionSection() {
   return (
-    <div className="rounded-lg border border-coffee/10 bg-white/70 p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-warm">
-      <span className="grid h-11 w-11 place-items-center rounded-lg bg-caramel/15 text-caramel">
-        <Icon aria-hidden="true" size={22} />
-      </span>
-      <h3 className="mt-4 font-display text-base font-extrabold text-espresso">
-        {title}
-      </h3>
-      <p className="mt-2 text-sm leading-6 text-coffee/70">{text}</p>
-    </div>
+    <section className="section bg-slate-50" id="solusi">
+      <div className="container-page">
+        <SectionHeader
+          align="center"
+          eyebrow="Problem & solution"
+          title="Sering Mulai Olahraga, Tapi Sulit Konsisten?"
+          description="Banyak orang ingin hidup sehat, tapi berhenti di tengah jalan karena tidak tahu program yang tepat, bingung mengatur pola latihan, atau merasa hasilnya tidak terlihat. Di sinilah coaching yang terarah bisa membantu."
+        />
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {problemCards.map((item) => (
+            <IconCard item={item} key={item.title} />
+          ))}
+        </div>
+
+        <div className="mt-12 overflow-hidden rounded-lg bg-ink text-white shadow-card lg:grid lg:grid-cols-[1fr_0.82fr]">
+          <div className="p-7 sm:p-9 lg:p-12">
+            <p className="section-eyebrow">Solusi FitWithRaka</p>
+            <h3 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl">
+              FitWithRaka membantumu latihan dengan arah yang jelas.
+            </h3>
+            <p className="mt-5 text-base leading-8 text-slate-300">
+              Dengan program personal, guidance teknik, dan progress tracking,
+              kamu tidak hanya olahraga - kamu membangun sistem yang membuat
+              hidup sehat lebih mudah dijalani.
+            </p>
+            <ButtonLink className="mt-7 w-full justify-center sm:w-auto">
+              <Zap aria-hidden="true" size={19} />
+              Saya Mau Mulai Latihan
+            </ButtonLink>
+          </div>
+          <img
+            alt="Coach mengoreksi teknik latihan klien di gym"
+            className="h-72 w-full object-cover lg:h-full"
+            loading="lazy"
+            src={visualAssets.training}
+          />
+        </div>
+      </div>
+    </section>
   );
 }
 
-function MenuSection() {
+function IconCard({ item }) {
+  const Icon = item.icon;
+
   return (
-    <section className="section bg-cream" id="menu">
+    <article className="card p-6">
+      <span className="icon-tile">
+        <Icon aria-hidden="true" size={24} />
+      </span>
+      <h3 className="mt-5 font-display text-xl font-black text-ink">
+        {item.title}
+      </h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+    </article>
+  );
+}
+
+function ProgramSection() {
+  return (
+    <section className="section bg-white" id="program">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="Menu Favorit"
-            title="Menu Favorit yang Wajib Kamu Coba"
-            description="Pilih minuman favoritmu dan pesan langsung lewat WhatsApp."
+            eyebrow="Program training"
+            title="Program Training yang Bisa Disesuaikan dengan Tujuanmu"
+            description="Setiap program dirancang berdasarkan kondisi tubuh, target, dan jadwal kamu. Tidak perlu langsung ekstrem - yang penting konsisten, terarah, dan bisa dijalankan."
           />
-          <ButtonLink className="shrink-0 w-full justify-center md:w-auto" href={whatsappBase}>
-            <Send aria-hidden="true" size={19} />
-            Pesan Sekarang
+          <ButtonLink className="shrink-0 w-full justify-center sm:w-auto">
+            <Target aria-hidden="true" size={19} />
+            Pilih Program Saya
           </ButtonLink>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 text-sm font-bold text-coffee/70">
-          <span className="pill">Harga mulai dari Rp15 ribuan.</span>
-          <span className="pill">Klik menu favoritmu, langsung order lewat WhatsApp.</span>
-          <span className="pill">Tersedia hot & iced untuk beberapa menu.</span>
-        </div>
-
-        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {menuItems.map((item) => (
-            <MenuCard item={item} key={item.name} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {programs.map((program) => (
+            <ProgramCard item={program} key={program.title} />
           ))}
         </div>
       </div>
@@ -502,116 +650,134 @@ function MenuSection() {
   );
 }
 
-function MenuCard({ item }) {
+function ProgramCard({ item }) {
+  const Icon = item.icon;
+
   return (
-    <article className="group overflow-hidden rounded-lg border border-coffee/10 bg-softBeige shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-warm">
-      <div className="relative aspect-[4/3] overflow-hidden bg-coffee/10">
-        <img
-          alt={item.name}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          loading="lazy"
-          src={item.image}
-        />
-        {item.badge && (
-          <span className="absolute left-3 top-3 rounded-md bg-caramel px-3 py-1 text-xs font-extrabold text-espresso shadow-soft">
+    <article className="card group grid gap-6 overflow-hidden p-6 sm:grid-cols-[auto_1fr]">
+      <span className="icon-tile bg-ink text-lime">
+        <Icon aria-hidden="true" size={27} />
+      </span>
+      <div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <h3 className="font-display text-2xl font-black text-ink">
+            {item.title}
+          </h3>
+          <span className="self-start rounded-md bg-sky/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.12em] text-skyDark">
             {item.badge}
           </span>
-        )}
-      </div>
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-extrabold text-espresso">
-            {item.name}
-          </h3>
-          <p className="rounded-md bg-cream px-2.5 py-1 text-sm font-extrabold text-coffee">
-            {item.price}
-          </p>
         </div>
-        <p className="mt-3 min-h-[72px] text-sm leading-6 text-coffee/75">
+        <p className="mt-4 text-sm leading-7 text-slate-600">
           {item.description}
         </p>
-        <ButtonLink
-          className="mt-5 w-full justify-center"
-          href={orderLink(item.name)}
-        >
-          <MessageCircle aria-hidden="true" size={18} />
-          Order
-        </ButtonLink>
+        <p className="mt-4 rounded-lg border border-lime/30 bg-lime/10 p-4 text-sm font-bold leading-6 text-ink">
+          Cocok untuk: {item.suitable}
+        </p>
       </div>
     </article>
   );
 }
 
-function PromoSection() {
+function PricingSection() {
   return (
-    <section className="section bg-softBeige">
+    <section className="section bg-slate-50" id="paket">
       <div className="container-page">
-        <div className="overflow-hidden rounded-2xl bg-espresso text-cream shadow-warm lg:grid lg:grid-cols-[1fr_0.82fr]">
-          <div className="p-8 sm:p-10 lg:p-12">
-            <span className="inline-flex items-center gap-2 rounded-md bg-caramel px-3 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-espresso">
-              <Clock aria-hidden="true" size={15} />
-              Promo Minggu Ini
-            </span>
-            <h2 className="mt-6 max-w-2xl font-display text-3xl font-extrabold leading-tight md:text-4xl">
-              Promo Hemat Buat Teman Ngopi Bareng
-            </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-cream/80">
-              Bawa temanmu dan nikmati paket kopi favorit dengan harga lebih
-              hemat. Cocok untuk nugas, meeting santai, atau sekadar ngobrol
-              sore.
-            </p>
-            <div className="mt-7 rounded-lg border border-cream/15 bg-cream/10 p-5">
-              <p className="text-sm font-bold uppercase tracking-[0.12em] text-caramel">
-                Paket Berdua
-              </p>
-              <p className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-                2 Kopi Susu Kita Rp34.000
-              </p>
-              <p className="mt-2 text-sm font-semibold text-cream/70">
-                Promo berlaku selama persediaan masih ada.
-              </p>
-            </div>
-            <ButtonLink className="mt-7 w-full justify-center md:w-auto" href={whatsappBase}>
-              <MessageCircle aria-hidden="true" size={19} />
-              Klaim Promo via WhatsApp
-            </ButtonLink>
-          </div>
+        <SectionHeader
+          align="center"
+          eyebrow="Paket & pricing"
+          title="Pilih Paket Coaching yang Paling Cocok Buat Kamu"
+          description="Mulai dari sesi perkenalan hingga program intensif, pilih paket sesuai kebutuhan dan target transformasi tubuhmu."
+        />
 
-          <div className="relative min-h-80">
-            <img
-              alt="Dua gelas kopi di meja untuk promo berdua"
-              className="h-full min-h-80 w-full object-cover"
-              loading="lazy"
-              src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=85"
-            />
-          </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {packages.map((item) => (
+            <PricingCard item={item} key={item.name} />
+          ))}
+        </div>
+
+        <div className="mx-auto mt-7 grid max-w-4xl gap-3 text-center text-sm font-bold text-slate-600 sm:grid-cols-2">
+          <p className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+            Harga dapat menyesuaikan lokasi dan kebutuhan program.
+          </p>
+          <p className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+            Konsultasi awal gratis sebelum memilih paket.
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-function BenefitsSection() {
+function PricingCard({ item }) {
   return (
-    <section className="section bg-cream">
+    <article
+      className={`pricing-card ${
+        item.featured ? "pricing-card-featured" : ""
+      }`}
+    >
+      <span
+        className={`self-start rounded-md px-3 py-1.5 text-xs font-black uppercase tracking-[0.12em] ${
+          item.featured ? "bg-lime text-ink" : "bg-slate-100 text-slate-700"
+        }`}
+      >
+        {item.badge}
+      </span>
+      <h3 className="mt-6 font-display text-2xl font-black">{item.name}</h3>
+      <div className="mt-4 flex items-end gap-1">
+        <span className="font-display text-4xl font-black">{item.price}</span>
+        <span className="pb-1 text-sm font-bold opacity-70">{item.period}</span>
+      </div>
+      <p
+        className={`mt-5 text-sm leading-7 ${
+          item.featured ? "text-slate-300" : "text-slate-600"
+        }`}
+      >
+        {item.description}
+      </p>
+      <ul className="mt-6 grid gap-3">
+        {item.includes.map((include) => (
+          <li className="flex gap-3 text-sm font-bold" key={include}>
+            <CheckCircle2
+              aria-hidden="true"
+              className={item.featured ? "text-lime" : "text-emerald-500"}
+              size={18}
+            />
+            <span>{include}</span>
+          </li>
+        ))}
+      </ul>
+      <ButtonLink
+        className="mt-7 w-full justify-center"
+        href={makePackageLink(item.name)}
+      >
+        <MessageCircle aria-hidden="true" size={19} />
+        {item.cta}
+      </ButtonLink>
+    </article>
+  );
+}
+
+function WhySection() {
+  return (
+    <section className="section bg-white" id="kenapa">
       <div className="container-page">
         <SectionHeader
           align="center"
-          eyebrow="Kenapa KopiKita"
-          title="Kenapa Banyak yang Balik Lagi ke KopiKita?"
-          description="KopiKita hadir sebagai tempat kecil yang nyaman untuk berbagai cerita."
+          eyebrow="Kenapa pilih FitWithRaka"
+          title="Latihan Lebih Terarah, Progress Lebih Terukur"
+          description="FitWithRaka bukan hanya memberikan daftar gerakan. Kamu akan dibantu memahami cara latihan yang benar, membangun konsistensi, dan melihat progress secara bertahap."
         />
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((item) => (
-            <BenefitCard item={item} key={item.title} />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map((benefit) => (
+            <BenefitCard item={benefit} key={benefit.title} />
           ))}
         </div>
 
         <div className="mt-9 text-center">
-          <ButtonLink className="w-full justify-center md:w-auto" href={whatsappBase}>
-            <Coffee aria-hidden="true" size={19} />
-            Coba KopiKita Hari Ini
+          <ButtonLink className="w-full justify-center sm:w-auto">
+            <MessageCircle aria-hidden="true" size={19} />
+            Mulai Konsultasi Gratis
           </ButtonLink>
         </div>
       </div>
@@ -623,77 +789,101 @@ function BenefitCard({ item }) {
   const Icon = item.icon;
 
   return (
-    <article className="rounded-lg border border-coffee/10 bg-softBeige p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-warm">
-      <span className="grid h-12 w-12 place-items-center rounded-lg bg-coffee text-cream">
+    <article className="card p-6">
+      <span className="icon-tile">
         <Icon aria-hidden="true" size={24} />
       </span>
-      <h3 className="mt-5 font-display text-xl font-extrabold text-espresso">
+      <h3 className="mt-5 font-display text-xl font-black text-ink">
         {item.title}
       </h3>
-      <p className="mt-3 text-sm leading-7 text-coffee/75">{item.text}</p>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
     </article>
   );
 }
 
-function GallerySection() {
+function TransformationSection() {
   return (
-    <section className="section bg-softBeige" id="galeri">
-      <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <section className="section bg-ink text-white" id="transformasi">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
+        <div>
           <SectionHeader
-            eyebrow="Galeri Kedai"
-            title="Suasana Hangat Buat Cerita yang Panjang"
-            description="Duduk sebentar dan nikmati suasana kedai yang santai."
+            dark
+            eyebrow="Transformation"
+            title="Transformasi yang Realistis dan Bisa Dipertahankan"
+            description="Target setiap orang berbeda. Ada yang ingin turun berat badan, lebih kuat, lebih bugar, atau sekadar tidak mudah lelah. FitWithRaka membantu kamu membuat progress yang masuk akal dan berkelanjutan."
           />
-          <ButtonLink className="shrink-0 w-full justify-center md:w-auto" href="#lokasi" variant="secondary">
-            <MapPin aria-hidden="true" size={19} />
-            Lokasi Kedai
+
+          <div className="mt-8 grid gap-3">
+            {resultHighlights.map((item) => (
+              <div className="highlight-row dark" key={item}>
+                <CheckCircle2 aria-hidden="true" size={19} />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <ButtonLink className="mt-8 w-full justify-center sm:w-auto">
+            <Trophy aria-hidden="true" size={19} />
+            Saya Siap Transformasi
           </ButtonLink>
+          <p className="mt-5 text-sm font-bold text-slate-400">
+            Tidak perlu sempurna. Mulai dulu, lalu kita bangun progress-nya.
+          </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryItems.map((item) => (
-            <figure
-              className={`gallery-card ${item.tall ? "lg:row-span-2" : ""}`}
-              key={item.title}
-            >
-              <img
-                alt={item.title}
-                className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                loading="lazy"
-                src={item.image}
-              />
-              <figcaption>{item.title}</figcaption>
-            </figure>
-          ))}
+        <div className="grid gap-5">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatBox value="12" label="minggu program terarah" />
+            <StatBox value="3x" label="latihan per minggu" />
+            <StatBox value="1" label="tujuan: tubuh lebih sehat" />
+          </div>
+          <div className="relative overflow-hidden rounded-lg">
+            <img
+              alt="Klien latihan di gym dengan suasana profesional"
+              className="h-[360px] w-full object-cover"
+              loading="lazy"
+              src={visualAssets.workout}
+            />
+            <div className="absolute inset-x-5 bottom-5 rounded-lg border border-white/15 bg-ink/86 p-5 backdrop-blur">
+              <div className="flex items-center gap-3">
+                <Activity aria-hidden="true" className="text-lime" size={24} />
+                <p className="text-sm font-bold leading-6 text-slate-200">
+                  Progress dibuat terukur, tanpa klaim instan atau target yang
+                  tidak realistis.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
+function StatBox({ value, label }) {
+  return (
+    <div className="rounded-lg border border-white/10 bg-white/[0.06] p-5">
+      <p className="font-display text-4xl font-black text-lime">{value}</p>
+      <p className="mt-2 text-sm font-bold leading-6 text-slate-300">{label}</p>
+    </div>
+  );
+}
+
 function TestimonialsSection() {
   return (
-    <section className="section bg-cream" id="testimoni">
+    <section className="section bg-slate-50" id="testimoni">
       <div className="container-page">
         <SectionHeader
           align="center"
-          eyebrow="Testimoni"
-          title="Kata Mereka Tentang KopiKita"
-          description="Pelanggan kami datang untuk kopi, lalu kembali karena suasananya."
+          eyebrow="Testimoni klien"
+          title="Apa Kata Mereka Setelah Latihan dengan Coach Raka?"
+          description="Klien datang dengan tujuan berbeda, tapi semuanya memulai dari hal yang sama: berani mengambil langkah pertama."
         />
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {testimonials.map((item) => (
             <TestimonialCard item={item} key={item.name} />
           ))}
-        </div>
-
-        <div className="mt-9 text-center">
-          <ButtonLink className="w-full justify-center md:w-auto" href={whatsappBase}>
-            <MessageCircle aria-hidden="true" size={19} />
-            Jadi Pelanggan Berikutnya
-          </ButtonLink>
         </div>
       </div>
     </section>
@@ -702,139 +892,146 @@ function TestimonialsSection() {
 
 function TestimonialCard({ item }) {
   return (
-    <article className="rounded-lg border border-coffee/10 bg-softBeige p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-warm">
+    <article className="card p-6">
       <div className="flex items-center gap-4">
-        <span className="grid h-12 w-12 place-items-center rounded-lg bg-caramel font-display text-lg font-extrabold text-espresso">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-ink font-display text-lg font-black text-lime">
           {item.name.charAt(0)}
         </span>
         <div>
-          <h3 className="font-display text-lg font-extrabold text-espresso">
+          <h3 className="font-display text-lg font-black text-ink">
             {item.name}
           </h3>
-          <p className="text-sm font-semibold text-coffee/60">{item.role}</p>
+          <p className="text-sm font-bold text-slate-500">{item.detail}</p>
         </div>
       </div>
-      <div className="mt-5 flex text-caramel" aria-label="Rating 5 bintang">
+      <div className="mt-5 flex gap-0.5 text-lime" aria-label="Rating 5 dari 5">
         {Array.from({ length: 5 }).map((_, index) => (
           <Star aria-hidden="true" fill="currentColor" key={index} size={17} />
         ))}
       </div>
-      <p className="mt-4 text-sm leading-7 text-coffee/80">"{item.quote}"</p>
+      <p className="mt-4 text-sm leading-7 text-slate-600">"{item.quote}"</p>
     </article>
   );
 }
 
-function LocationSection() {
+function FaqSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
-    <section className="section bg-softBeige" id="lokasi">
-      <div className="container-page grid gap-12 lg:grid-cols-[0.94fr_1.06fr]">
+    <section className="section bg-white" id="faq">
+      <div className="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <SectionHeader
-            eyebrow="Lokasi & Jam Buka"
-            title="Mampir ke KopiKita Hari Ini"
-            description="Kami siap jadi tempat singgahmu untuk ngopi, ngobrol, atau sekadar mengambil jeda sebentar dari hari yang padat."
+            eyebrow="FAQ"
+            title="Pertanyaan yang Sering Ditanyakan"
+            description="Jawaban singkat sebelum kamu booking sesi pertama bersama Coach Raka."
           />
-
-          <div className="mt-8 grid gap-4">
-            <InfoRow
-              icon={MapPin}
-              label="Alamat"
-              text="Jl. Melati No. 18, dekat area kampus dan perkantoran, Jakarta Selatan"
-            />
-            <InfoRow
-              icon={Clock}
-              label="Jam buka"
-              text="Senin-Jumat: 08.00-22.00 | Sabtu-Minggu: 09.00-23.00"
-            />
-            <InfoRow
-              icon={PhoneCall}
-              label="Kontak"
-              text="WhatsApp 0812-3456-7890"
+          <div className="mt-8 overflow-hidden rounded-lg">
+            <img
+              alt="Detail alat gym seperti dumbbell dan resistance band"
+              className="h-72 w-full object-cover"
+              loading="lazy"
+              src={visualAssets.details}
             />
           </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink
-              href="https://www.google.com/maps/search/?api=1&query=Jl.%20Melati%20No.%2018%20Jakarta%20Selatan"
-              rel="noreferrer"
-              target="_blank"
-              variant="secondary"
-              className="w-full justify-center md:w-auto"
-            >
-              <Navigation aria-hidden="true" size={19} />
-              Buka Google Maps
-            </ButtonLink>
-            <ButtonLink className="w-full justify-center md:w-auto" href={whatsappBase}>
-              <MessageCircle aria-hidden="true" size={19} />
-              Pesan Dulu
-            </ButtonLink>
-          </div>
-
-          <p className="mt-5 text-sm font-semibold text-coffee/70">
-            Pesan dulu via WhatsApp, ambil saat sudah siap.
-          </p>
         </div>
 
-        <div className="map-card h-[350px] md:h-full">
-          <div className="map-grid" />
-          <div className="relative z-10 max-w-sm mx-4 md:mx-6 rounded-lg bg-softBeige/95 p-5 md:p-6 shadow-soft">
-            <span className="grid h-12 w-12 place-items-center rounded-lg bg-caramel text-espresso">
-              <MapPin aria-hidden="true" size={24} />
-            </span>
-            <h3 className="mt-4 font-display text-xl md:text-2xl font-extrabold text-espresso">
-              KopiKita Selatan
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-coffee/75">
-              Dekat kampus, mudah diakses, dan nyaman untuk mampir sebelum atau
-              sesudah aktivitas.
-            </p>
-            <div className="mt-5 rounded-lg bg-cream p-4 text-sm font-bold text-coffee">
-              Respon cepat saat kedai buka.
-            </div>
-          </div>
+        <div className="grid gap-3">
+          {faqs.map((item, index) => {
+            const isOpen = activeIndex === index;
+
+            return (
+              <article
+                className="rounded-lg border border-slate-200 bg-slate-50"
+                key={item.question}
+              >
+                <button
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left"
+                  onClick={() =>
+                    setActiveIndex((current) =>
+                      current === index ? -1 : index,
+                    )
+                  }
+                  type="button"
+                >
+                  <span className="font-display text-base font-black text-ink">
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`shrink-0 text-slate-500 transition ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                    size={21}
+                  />
+                </button>
+                <div
+                  className={`grid transition-all duration-300 ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-sm leading-7 text-slate-600">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-function InfoRow({ icon: Icon, label, text }) {
+function BookingSection() {
   return (
-    <div className="flex gap-4 rounded-lg border border-coffee/10 bg-white/70 p-5 shadow-soft">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-caramel/15 text-caramel">
-        <Icon aria-hidden="true" size={22} />
-      </span>
-      <div>
-        <p className="text-sm font-extrabold text-espresso">{label}</p>
-        <p className="mt-1 text-sm leading-6 text-coffee/75">{text}</p>
-      </div>
-    </div>
-  );
-}
+    <section className="relative isolate overflow-hidden bg-ink py-16 text-white md:py-24">
+      <img
+        alt="Online coaching fitness melalui perangkat digital"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        loading="lazy"
+        src={visualAssets.online}
+      />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,5,0.94),rgba(15,23,42,0.86),rgba(15,23,42,0.56))]" />
+      <div className="container-page">
+        <div className="max-w-3xl">
+          <p className="section-eyebrow">Booking WhatsApp</p>
+          <h2 className="mt-3 font-display text-3xl font-black leading-tight sm:text-4xl lg:text-6xl">
+            Siap Mulai Transformasi Tubuhmu?
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-200 md:text-lg">
+            Tidak perlu menunggu motivasi sempurna. Mulai dari konsultasi
+            singkat, tentukan targetmu, lalu bangun progress bersama Coach Raka
+            step-by-step.
+          </p>
 
-function CtaSection() {
-  const templateLink = `https://wa.me/6281234567890?text=${encodeURIComponent(
-    fullWhatsappTemplate,
-  )}`;
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <ButtonLink className="w-full justify-center sm:w-auto">
+              <MessageCircle aria-hidden="true" size={20} />
+              Booking Konsultasi Gratis
+            </ButtonLink>
+            <ButtonLink
+              className="w-full justify-center sm:w-auto"
+              href={whatsappLink}
+              variant="secondary"
+            >
+              <Phone aria-hidden="true" size={20} />
+              Chat Coach Raka
+            </ButtonLink>
+          </div>
 
-  return (
-    <section className="bg-espresso py-16 md:py-24 text-cream">
-      <div className="container-page text-center px-6">
-        <p className="section-eyebrow text-caramel">Order WhatsApp</p>
-        <h2 className="mx-auto max-w-3xl font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-          Sudah Tahu Mau Pesan Apa?
-        </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-cream/80 md:text-lg">
-          Klik tombol di bawah, pilih menu favoritmu, dan tim KopiKita akan
-          bantu proses pesananmu lewat WhatsApp.
-        </p>
-        <ButtonLink className="mt-8" href={templateLink}>
-          <MessageCircle aria-hidden="true" size={21} />
-          Order Sekarang via WhatsApp
-        </ButtonLink>
-        <p className="mt-5 text-sm font-semibold text-cream/70">
-          Respon cepat saat jam operasional.
-        </p>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm font-bold text-slate-200">
+            <span className="rounded-md border border-white/15 bg-white/10 px-3 py-2">
+              Respon cepat saat jam operasional.
+            </span>
+            <span className="rounded-md border border-white/15 bg-white/10 px-3 py-2">
+              Konsultasi awal gratis dan tanpa komitmen.
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -842,75 +1039,78 @@ function CtaSection() {
 
 function Footer() {
   return (
-    <footer className="bg-[#21130d] py-10 text-cream">
+    <footer className="bg-[#050505] py-10 text-white">
       <div className="container-page">
-        <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr_1fr]">
+        <div className="grid gap-8 md:grid-cols-[1.1fr_0.75fr_1fr]">
           <div>
-            <a className="inline-flex items-center gap-3" href="#beranda">
-              <span className="grid h-11 w-11 place-items-center rounded-lg bg-caramel text-espresso">
-                <Coffee aria-hidden="true" size={23} />
+            <a className="inline-flex items-center gap-3" href="#home">
+              <span className="grid h-11 w-11 place-items-center rounded-lg bg-lime text-ink">
+                <Dumbbell aria-hidden="true" size={23} />
               </span>
-              <span className="font-display text-2xl font-extrabold">
-                KopiKita
+              <span className="font-display text-2xl font-black">
+                FitWithRaka
               </span>
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-cream/70">
-              KopiKita - Kopi enak, teman cerita setiap hari.
+            <p className="mt-4 max-w-md text-sm leading-7 text-slate-400">
+              FitWithRaka - Personal fitness coaching untuk tubuh yang lebih
+              sehat, kuat, dan percaya diri.
             </p>
-            <p className="mt-4 text-sm font-semibold text-caramel">
-              Dibuat dengan hangat untuk pecinta kopi lokal.
+            <p className="mt-4 text-sm font-bold text-lime">
+              Mulai dari langkah kecil. Bangun progress yang konsisten.
             </p>
           </div>
 
           <div>
-            <h3 className="font-display text-lg font-extrabold">Menu</h3>
+            <h3 className="font-display text-lg font-black">Menu</h3>
             <div className="mt-4 grid gap-2">
-              {navItems
-                .filter((item) => item.label !== "Testimoni")
-                .map((item) => (
-                  <a
-                    className="text-sm font-semibold text-cream/70 transition hover:text-caramel"
-                    href={item.href}
-                    key={item.href}
-                  >
-                    {item.label}
-                  </a>
-                ))}
+              {navItems.map((item) => (
+                <a
+                  className="text-sm font-bold text-slate-400 transition hover:text-lime"
+                  href={item.href}
+                  key={item.href}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </div>
 
           <div>
-            <h3 className="font-display text-lg font-extrabold">Kontak</h3>
-            <div className="mt-4 grid gap-3 text-sm font-semibold text-cream/70">
+            <h3 className="font-display text-lg font-black">Contact</h3>
+            <div className="mt-4 grid gap-3 text-sm font-bold text-slate-400">
               <a
-                className="inline-flex items-center gap-2 transition hover:text-caramel"
-                href={whatsappBase}
+                className="inline-flex items-center gap-2 transition hover:text-lime"
+                href={whatsappLink}
               >
                 <MessageCircle aria-hidden="true" size={17} />
                 WhatsApp: 0812-3456-7890
               </a>
               <a
-                className="inline-flex items-center gap-2 transition hover:text-caramel"
-                href="https://www.instagram.com/kopikita.id"
+                className="inline-flex items-center gap-2 transition hover:text-lime"
+                href="https://www.instagram.com/fitwithraka"
                 rel="noreferrer"
                 target="_blank"
               >
                 <Instagram aria-hidden="true" size={17} />
-                Instagram: @kopikita.id
+                Instagram: @fitwithraka
               </a>
               <a
-                className="inline-flex items-center gap-2 transition hover:text-caramel"
-                href="mailto:halo@kopikita.id"
+                className="inline-flex items-center gap-2 transition hover:text-lime"
+                href="mailto:hello@fitwithraka.com"
               >
                 <Mail aria-hidden="true" size={17} />
-                Email: halo@kopikita.id
+                Email: hello@fitwithraka.com
               </a>
             </div>
+            <ButtonLink className="mt-6 w-full justify-center sm:w-auto">
+              <CalendarCheck aria-hidden="true" size={18} />
+              Booking Sesi
+            </ButtonLink>
           </div>
         </div>
 
-        <div className="mt-9 border-t border-cream/10 pt-6 text-sm font-semibold text-cream/60">
-          © 2026 KopiKita. Semua rasa dibuat dekat dengan keseharianmu.
+        <div className="mt-9 border-t border-white/10 pt-6 text-sm font-bold text-slate-500">
+          Copyright 2026 FitWithRaka. Program disesuaikan dengan targetmu.
         </div>
       </div>
     </footer>
@@ -920,13 +1120,13 @@ function Footer() {
 function StickyWhatsapp() {
   return (
     <a
-      aria-label="Order KopiKita via WhatsApp"
+      aria-label="Booking FitWithRaka via WhatsApp"
       className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-lg bg-[#25D366] text-white shadow-[0_16px_42px_rgba(37,211,102,0.36)] transition duration-300 hover:-translate-y-1 hover:bg-[#1fb85a] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]/35 sm:h-auto sm:w-auto sm:px-5 sm:py-4"
-      href={whatsappBase}
+      href={whatsappLink}
     >
       <MessageCircle aria-hidden="true" size={24} />
-      <span className="ml-2 hidden text-sm font-extrabold sm:inline">
-        Order WhatsApp
+      <span className="ml-2 hidden text-sm font-black sm:inline">
+        Chat WhatsApp
       </span>
     </a>
   );
@@ -934,18 +1134,19 @@ function StickyWhatsapp() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-softBeige font-body text-coffee selection:bg-caramel selection:text-espresso">
+    <div className="min-h-screen bg-white font-body text-slate-800 selection:bg-lime selection:text-ink">
       <Navbar />
       <main>
         <HeroSection />
         <AboutSection />
-        <MenuSection />
-        <PromoSection />
-        <BenefitsSection />
-        <GallerySection />
+        <ProblemSolutionSection />
+        <ProgramSection />
+        <PricingSection />
+        <WhySection />
+        <TransformationSection />
         <TestimonialsSection />
-        <LocationSection />
-        <CtaSection />
+        <FaqSection />
+        <BookingSection />
       </main>
       <Footer />
       <StickyWhatsapp />

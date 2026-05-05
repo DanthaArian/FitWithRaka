@@ -4,19 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        coffee: "#5A3825",
-        cream: "#F7E8D0",
-        espresso: "#2B1A12",
-        caramel: "#C98542",
-        softBeige: "#FFF8EF",
+        ink: "#050505",
+        navy: "#0F172A",
+        lime: "#A3E635",
+        sky: "#38BDF8",
+        skyDark: "#0369A1",
       },
       boxShadow: {
-        soft: "0 18px 48px rgba(43, 26, 18, 0.10)",
-        warm: "0 24px 64px rgba(90, 56, 37, 0.16)",
-        caramel: "0 12px 28px rgba(201, 133, 66, 0.28)",
+        card: "0 18px 48px rgba(15, 23, 42, 0.08)",
+        cardHover: "0 24px 70px rgba(15, 23, 42, 0.14)",
+        dark: "0 24px 70px rgba(0, 0, 0, 0.28)",
+        lime: "0 14px 32px rgba(163, 230, 53, 0.28)",
+        limeLg: "0 18px 44px rgba(163, 230, 53, 0.38)",
       },
       fontFamily: {
-        display: ["Plus Jakarta Sans", "Inter", "Segoe UI", "sans-serif"],
+        display: ["Montserrat", "Inter", "Segoe UI", "sans-serif"],
         body: ["Inter", "Segoe UI", "Arial", "sans-serif"],
       },
     },

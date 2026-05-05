@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,8 +24,8 @@ body {
   min-width: 320px;
   min-height: 100%;
   margin: 0;
-  background: #fff8ef;
-  color: #5a3825;
+  background: #ffffff;
+  color: #0f172a;
   overflow-x: hidden;
   overscroll-behavior-y: contain;
 }
@@ -51,78 +51,76 @@ textarea {
   }
 
   .section-eyebrow {
-    @apply text-xs font-extrabold uppercase tracking-[0.14em] text-caramel;
+    @apply text-xs font-black uppercase tracking-[0.14em] text-sky;
   }
 
   .section-title {
-    @apply mt-3 font-display text-3xl font-extrabold leading-tight text-espresso sm:text-4xl lg:text-5xl;
+    @apply mt-3 font-display text-3xl font-black leading-tight text-ink sm:text-4xl lg:text-5xl;
   }
 
   .section-description {
-    @apply mt-4 text-base leading-8 text-coffee/75;
+    @apply mt-4 text-base leading-8 text-slate-600;
   }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-extrabold transition duration-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-black transition duration-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4;
   }
 
   .btn-primary {
-    @apply bg-caramel text-espresso shadow-soft hover:-translate-y-0.5 hover:bg-[#d7954f] hover:shadow-warm focus-visible:outline-caramel/35;
+    @apply bg-lime text-ink shadow-lime hover:-translate-y-0.5 hover:bg-[#bef264] hover:shadow-limeLg focus-visible:outline-lime/35;
   }
 
   .btn-secondary {
-    @apply border border-coffee/20 bg-softBeige text-coffee hover:-translate-y-0.5 hover:border-caramel/55 hover:bg-cream hover:text-espresso focus-visible:outline-coffee/20;
+    @apply border border-white/20 bg-white/5 text-white backdrop-blur hover:-translate-y-0.5 hover:border-lime/55 hover:bg-white/10 hover:text-lime focus-visible:outline-white/20;
   }
 
   .nav-link {
-    @apply text-sm font-bold text-coffee/70 transition hover:text-espresso;
+    @apply text-sm font-bold text-slate-300 transition hover:text-lime;
   }
 
   .icon-button {
-    @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-coffee/15 bg-softBeige text-coffee transition hover:bg-cream hover:text-espresso focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-coffee/20;
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white transition hover:border-lime/50 hover:text-lime focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white/20;
   }
 
-  .pill {
-    @apply rounded-md border border-caramel/20 bg-softBeige px-3 py-2;
+  .trust-badge {
+    @apply flex min-h-14 items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.07] px-4 py-3 text-sm font-extrabold text-slate-100 shadow-dark backdrop-blur;
   }
 
-  .hero-image-card {
-    @apply relative aspect-[4/5] max-h-[560px] overflow-hidden rounded-lg bg-coffee/10 shadow-warm sm:aspect-[5/4] lg:aspect-[5/4];
+  .trust-badge svg {
+    @apply shrink-0 text-lime;
   }
 
-  .gallery-card {
-    @apply relative min-h-72 overflow-hidden rounded-lg bg-coffee/10 shadow-soft;
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime/40 hover:shadow-cardHover;
   }
 
-  .gallery-card figcaption {
-    @apply absolute bottom-4 left-4 right-4 rounded-md bg-espresso/80 px-4 py-3 text-sm font-bold text-cream backdrop-blur;
+  .icon-tile {
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-lime/15 text-ink;
   }
 
-  .map-card {
-    @apply relative flex min-h-[430px] items-end overflow-hidden rounded-lg bg-cream p-6 shadow-soft;
+  .highlight-row {
+    @apply flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-sm font-bold leading-6 text-slate-700;
   }
-}
 
-.map-card::before {
-  background:
-    linear-gradient(135deg, rgba(90, 56, 37, 0.16), rgba(201, 133, 66, 0.14)),
-    url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80");
-  background-position: center;
-  background-size: cover;
-  content: "";
-  inset: 0;
-  position: absolute;
-}
+  .highlight-row svg {
+    @apply mt-0.5 shrink-0 text-emerald-500;
+  }
 
-.map-grid {
-  background-image:
-    linear-gradient(rgba(43, 26, 18, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(43, 26, 18, 0.12) 1px, transparent 1px);
-  background-size: 54px 54px;
-  inset: 0;
-  opacity: 0.42;
-  position: absolute;
-  z-index: 1;
+  .highlight-row.dark {
+    @apply border-white/10 bg-white/[0.06] text-slate-200;
+  }
+
+  .highlight-row.dark svg {
+    @apply text-lime;
+  }
+
+  .pricing-card {
+    @apply flex flex-col rounded-lg border border-slate-200 bg-white p-6 text-ink shadow-card transition duration-300 hover:-translate-y-1 hover:border-lime/40 hover:shadow-cardHover sm:p-7 lg:min-h-full;
+  }
+
+  .pricing-card-featured {
+    @apply border-lime/60 bg-ink text-white shadow-dark lg:-mt-4 lg:mb-4;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
